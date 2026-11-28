@@ -1,3 +1,4 @@
+![Deploy](https://github.com/853-stack/custom-cabinetry/actions/workflows/deploy.yml/badge.svg)
 name: Deploy to GitHub Pages
 
 on:
