@@ -1,38 +1,1132 @@
-![Deploy](https://github.com/853-stack/custom-cabinetry/actions/workflows/deploy.yml/badge.svg)
-name: Deploy to GitHub Pages
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bespoke Cabinetry · Whole Home Custom | Factory Direct</title>
+<meta name="description" content="Bespoke whole-home custom cabinetry direct from our factory in Foshan. Premium boards, fine hardware, export-grade packing. CIF & DDP worldwide.">
 
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bespoke Cabinetry">
+<meta property="og:title" content="Bespoke Cabinetry · Whole Home Custom | Factory Direct">
+<meta property="og:description" content="Bespoke whole-home custom cabinetry direct from our Foshan factory. CIF & DDP worldwide.">
+<meta property="og:url" content="https://yourdomain.com/">
+<meta property="og:image" content="https://yourdomain.com/images/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bespoke Cabinetry · Whole Home Custom | Factory Direct">
+<meta name="twitter:description" content="Bespoke whole-home custom cabinetry direct from our Foshan factory.">
+<meta name="twitter:image" content="https://yourdomain.com/images/og-home.jpg">
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied' });
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX', { anonymize_ip: true });
+</script>
 
-concurrency:
-  group: "pages"
-  cancel-in-progress: true
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --ink:#1B1B19;
+  --ink-soft:#42423D;
+  --grey:#807E77;
+  --grey-lt:#A9A69F;
+  --line:#E4E0DA;
+  --bg:#FBF9F6;
+  --bg-alt:#F2EFEA;
+  --accent:#A08A6B;
+  --max:1240px;
+  --pad:clamp(20px,4vw,48px);
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Helvetica Neue","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
 
-jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad);}
+section{padding:clamp(64px,9vw,120px) 0;}
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
+.eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--grey);margin:0 0 18px;font-weight:500;}
+h1,h2,h3{margin:0;font-weight:300;letter-spacing:.01em;line-height:1.12;}
+h1{font-size:clamp(38px,6.4vw,78px);}
+h2{font-size:clamp(26px,3.6vw,44px);}
+h3{font-size:clamp(17px,1.5vw,20px);font-weight:400;letter-spacing:.02em;}
+.lead{font-size:clamp(15px,1.3vw,17px);color:var(--ink-soft);max-width:58ch;line-height:1.8;}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,56px);}
+.sec-head .lead{margin:0;}
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: '.'
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.7em;
+  padding:15px 32px;border:1px solid var(--ink);background:transparent;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);
+  transition:background .25s,color .25s,border-color .25s;}
+.btn:hover{background:var(--ink);color:#fff;}
+.btn--solid{background:var(--ink);color:#fff;}
+.btn--solid:hover{background:#000;border-color:#000;}
+.btn:disabled{opacity:.6;cursor:wait;}
 
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav{position:sticky;top:0;z-index:60;background:rgba(251,249,246,.88);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+.nav__inner{max-width:var(--max);margin:0 auto;padding:0 var(--pad);height:70px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.brand{display:flex;align-items:center;gap:11px;letter-spacing:.22em;font-size:13px;text-transform:uppercase;}
+.brand svg{flex:none;}
+.nav__links{display:flex;gap:clamp(16px,2.4vw,36px);}
+.nav__links a{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);
+  padding:6px 0;border-bottom:1px solid transparent;transition:.2s;cursor:pointer;}
+.nav__links a:hover{color:var(--ink);border-bottom-color:var(--ink);}
+.nav__cta{display:none;}
+@media(min-width:880px){.nav__cta{display:inline-flex;}}
+@media(max-width:879px){.nav__links{display:none;}}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{position:relative;overflow:hidden;min-height:min(88vh,760px);
+  display:flex;align-items:center;padding:clamp(80px,12vw,140px) 0;
+  background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 42%),
+    linear-gradient(158deg,#E9E5DE 0%,#D5CFC5 48%,#BDB6AA 100%);}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(251,249,246,.72) 0%,rgba(251,249,246,.18) 48%,transparent 72%);}
+.hero__inner{position:relative;z-index:2;max-width:var(--max);margin:0 auto;padding:0 var(--pad);width:100%;}
+.hero h1{max-width:14ch;}
+.hero__sub{margin:26px 0 38px;font-size:clamp(12px,1.2vw,13px);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);}
+.hero__cta{display:flex;gap:14px;flex-wrap:wrap;}
+.hero__tag{position:absolute;right:var(--pad);bottom:22px;z-index:3;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#8C867C;}
+
+/* ============================================================
+   STRIP
+   ============================================================ */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg);}
+.strip__inner{max-width:var(--max);margin:0 auto;padding:26px var(--pad);display:grid;grid-template-columns:repeat(5,1fr);gap:20px;}
+.strip__item{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);}
+.strip__item .dot{width:5px;height:5px;flex:none;border-radius:50%;background:var(--accent);}
+@media(max-width:980px){.strip__inner{grid-template-columns:repeat(2,1fr);gap:16px;}}
+@media(max-width:480px){.strip__inner{grid-template-columns:1fr;}}
+
+/* ============================================================
+   PLACEHOLDER
+   ============================================================ */
+.ph{position:relative;overflow:hidden;background:var(--bg-alt);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;}
+.ph::before{content:attr(data-label);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:#9E988E;text-align:center;padding:0 16px;}
+.ph--16x9{aspect-ratio:16/9;}
+.ph--1x1{aspect-ratio:1/1;}
+.ph--9x16{aspect-ratio:9/16;}
+.g1{background:linear-gradient(150deg,#EFEBE5 0%,#E0DBD2 52%,#CFC9BF 100%);}
+.g2{background:linear-gradient(150deg,#EAE6E0 0%,#D8D2C9 48%,#C4BDB1 100%);}
+.g3{background:linear-gradient(150deg,#E5E1DA 0%,#D2CCC2 55%,#BAB3A6 100%);}
+.g4{background:linear-gradient(150deg,#F1EDE7 0%,#E3DED5 50%,#D3CDC3 100%);}
+.g5{background:linear-gradient(150deg,#E7E4DF 0%,#D6D2CB 50%,#C6C1B7 100%);}
+
+/* ============================================================
+   GRID / CARDS
+   ============================================================ */
+.grid{display:grid;gap:clamp(16px,2vw,28px);}
+.grid--4{grid-template-columns:repeat(4,1fr);}
+.grid--3{grid-template-columns:repeat(3,1fr);}
+.grid--2{grid-template-columns:repeat(2,1fr);}
+@media(max-width:1024px){.grid--4{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:720px){.grid--3,.grid--2{grid-template-columns:1fr;}}
+@media(max-width:520px){.grid--4{grid-template-columns:1fr;}}
+
+.card{cursor:pointer;display:block;}
+.card .ph,.card .card__media{transition:transform .6s cubic-bezier(.2,.7,.3,1);}
+.card:hover .ph,.card:hover .card__media{transform:scale(1.015);}
+.card__foot{display:flex;align-items:center;justify-content:space-between;padding:15px 2px 0;}
+.card__name{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);}
+.card__arrow{font-size:13px;color:var(--grey-lt);transition:transform .3s,color .3s;}
+.card:hover .card__arrow{transform:translateX(4px);color:var(--ink);}
+.card__media{position:relative;overflow:hidden;aspect-ratio:1/1;
+  background:linear-gradient(150deg,#EFEBE5 0%,#DAD5CC 52%,#C8C2B7 100%);
+  border:1px solid var(--line);}
+.card__media img{width:100%;height:100%;object-fit:cover;}
+
+/* ============================================================
+   CAROUSEL
+   ============================================================ */
+.carousel{position:relative;outline:none;}
+.carousel__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;
+  cursor:grab;-webkit-user-drag:none;user-select:none;}
+.carousel__track::-webkit-scrollbar{display:none;}
+.carousel__track.is-dragging{cursor:grabbing;scroll-snap-type:none;}
+.carousel__track img{-webkit-user-drag:none;user-select:none;pointer-events:none;}
+.carousel__slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:1/1;overflow:hidden;
+  background:linear-gradient(150deg,#EFEBE5 0%,#DAD5CC 52%,#C8C2B7 100%);
+  border:1px solid var(--line);display:flex;align-items:center;justify-content:center;}
+.carousel__slide img{width:100%;height:100%;object-fit:cover;}
+.carousel__nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;
+  width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(251,249,246,.9);border:1px solid var(--line);color:var(--ink);font-size:15px;line-height:1;
+  transition:background .2s,opacity .2s;}
+.carousel__nav:hover{background:#fff;}
+.carousel__nav--prev{left:12px;}
+.carousel__nav--next{right:12px;}
+.carousel__nav:disabled{opacity:.28;cursor:default;}
+@media(max-width:560px){
+  .carousel__nav{width:34px;height:34px;font-size:13px;}
+  .carousel__nav--prev{left:8px;}
+  .carousel__nav--next{right:8px;}
+}
+.carousel__thumbs{display:flex;gap:8px;margin-top:12px;overflow-x:auto;scrollbar-width:none;}
+.carousel__thumbs::-webkit-scrollbar{display:none;}
+.carousel__thumb{flex:0 0 auto;width:66px;aspect-ratio:1/1;padding:0;
+  background:linear-gradient(150deg,#EFEBE5,#C8C2B7);border:1px solid transparent;
+  overflow:hidden;opacity:.55;transition:opacity .2s,border-color .2s;}
+.carousel__thumb img{width:100%;height:100%;object-fit:cover;}
+.carousel__thumb:hover{opacity:.85;}
+.carousel__thumb.is-active{opacity:1;border-color:var(--ink);}
+@media(max-width:560px){.carousel__thumb{width:52px;}}
+
+/* ============================================================
+   PROJECTS / MATERIALS / STATS
+   ============================================================ */
+.projects{background:var(--bg-alt);}
+.pj-cover{position:relative;}
+.pj-cover .ph{aspect-ratio:21/9;}
+.pj-cover__cap{position:absolute;left:clamp(18px,3vw,40px);bottom:clamp(18px,3vw,36px);z-index:2;color:var(--ink);max-width:26ch;}
+.pj-cover__cap .eyebrow{color:var(--ink-soft);margin-bottom:8px;}
+.pj-cover__cap h3{font-size:clamp(18px,2.2vw,26px);font-weight:300;}
+.pj-vert{margin-top:clamp(16px,2vw,28px);}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,32px);align-items:start;}
+@media(max-width:820px){.split{grid-template-columns:1fr;}}
+.swatch-stack{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,32px);}
+@media(max-width:620px){.swatch-stack{grid-template-columns:1fr;}}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  margin-top:clamp(40px,5vw,64px);}
+.stats__cell{padding:clamp(26px,3.4vw,42px) 8px;text-align:center;border-right:1px solid var(--line);}
+.stats__cell:last-child{border-right:none;}
+.stats__num{font-size:clamp(28px,3.6vw,42px);font-weight:300;letter-spacing:.02em;line-height:1;}
+.stats__lbl{margin-top:10px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey);}
+
+/* ============================================================
+   SPEC TABLE / LIST
+   ============================================================ */
+.spec-table{width:100%;border-collapse:collapse;margin-top:28px;}
+.spec-table th,.spec-table td{text-align:left;padding:13px 0;
+  border-bottom:1px solid var(--line);font-size:13px;vertical-align:top;}
+.spec-table th{width:38%;font-weight:400;letter-spacing:.14em;text-transform:uppercase;
+  font-size:10.5px;color:var(--grey);padding-right:16px;}
+.spec-table td{color:var(--ink-soft);}
+.spec-list{margin:24px 0 0;padding:0;list-style:none;}
+.spec-list li{position:relative;padding:9px 0 9px 20px;font-size:14px;color:var(--ink-soft);border-bottom:1px solid var(--line);}
+.spec-list li::before{content:"";position:absolute;left:0;top:18px;width:5px;height:5px;border-radius:50%;background:var(--accent);}
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq{max-width:820px;}
+.faq details{border-bottom:1px solid var(--line);padding:22px 0;}
+.faq details:first-of-type{border-top:1px solid var(--line);}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;
+  font-size:14px;letter-spacing:.04em;color:var(--ink);font-weight:400;}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:"+";color:var(--grey-lt);font-size:18px;line-height:1;flex:none;}
+.faq details[open] summary::after{content:"–";}
+.faq p{margin:14px 0 0;color:var(--grey);font-size:14px;line-height:1.85;max-width:66ch;}
+
+/* ============================================================
+   CONTACT FORM
+   ============================================================ */
+.contact{background:var(--ink);color:#EDEAE4;}
+.contact .eyebrow{color:#8E8A82;}
+.contact h2{color:#fff;}
+.contact .lead{color:#B6B2A9;}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;margin-top:clamp(32px,4vw,48px);}
+.field{display:flex;flex-direction:column;gap:8px;}
+.field--full{grid-column:1/-1;}
+.field label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8E8A82;}
+.field label .req{color:var(--accent);}
+.field input,.field select,.field textarea{background:transparent;border:none;
+  border-bottom:1px solid #3D3D38;padding:11px 0;color:#F2EFE9;
+  font-family:inherit;font-size:14px;outline:none;transition:border-color .25s;
+  border-radius:0;appearance:none;-webkit-appearance:none;}
+.field select{background-image:linear-gradient(45deg,transparent 50%,#7C786F 50%),
+    linear-gradient(135deg,#7C786F 50%,transparent 50%);
+  background-position:calc(100% - 14px) center,calc(100% - 9px) center;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;cursor:pointer;}
+.field input::placeholder,.field textarea::placeholder{color:#5A5750;}
+.field input:focus,.field select:focus,.field textarea:focus{border-bottom-color:var(--accent);}
+.field select option{background:#24241F;color:#F2EFE9;}
+.field textarea{resize:vertical;min-height:88px;}
+.field .hint{font-size:10.5px;color:#6E6A62;letter-spacing:.06em;}
+.field input[type="file"]{color:#8E8A82;font-size:12px;padding-top:8px;}
+.form__actions{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:10px;}
+.form .btn{border-color:#F2EFE9;color:#F2EFE9;}
+.form .btn:hover{background:#F2EFE9;color:var(--ink);}
+.form__note{font-size:11px;color:#6E6A62;letter-spacing:.08em;}
+.form__ok{grid-column:1/-1;display:none;padding:16px 20px;
+  border-left:2px solid var(--accent);background:rgba(160,138,107,.1);
+  font-size:13px;color:#DCD7CD;}
+.form__ok.show{display:block;}
+@media(max-width:720px){.form{grid-template-columns:1fr;}}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{background:var(--ink);color:#8E8A82;border-top:1px solid #2B2B27;padding:48px 0 40px;}
+.footer__top{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start;}
+.footer__brand{color:#F2EFE9;letter-spacing:.24em;font-size:12px;text-transform:uppercase;}
+.footer__tag{margin-top:12px;font-size:11px;letter-spacing:.16em;color:#6E6A62;}
+.footer__links{display:flex;gap:clamp(18px,3vw,44px);flex-wrap:wrap;}
+.footer__links a{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8E8A82;transition:color .2s;cursor:pointer;}
+.footer__links a:hover{color:#F2EFE9;}
+.footer__bottom{margin-top:44px;padding-top:22px;border-top:1px solid #2B2B27;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:10.5px;letter-spacing:.12em;color:#5E5B55;}
+
+/* ============================================================
+   STICKY CTA
+   ============================================================ */
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:90;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:12px var(--pad);padding-bottom:calc(12px + env(safe-area-inset-bottom, 0px));
+  background:rgba(251,249,246,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);transform:translateY(110%);
+  transition:transform .35s cubic-bezier(.2,.7,.3,1);will-change:transform;}
+.sticky-cta.is-visible{transform:translateY(0);}
+.sticky-cta__info{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.sticky-cta__name{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sticky-cta__meta{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);}
+.sticky-cta__btn{padding:12px 20px;font-size:10px;flex:none;}
+@media(min-width:861px){.sticky-cta{display:none;}}
+@media(max-width:860px){.footer{padding-bottom:calc(92px + env(safe-area-inset-bottom, 0px));}}
+
+/* ============================================================
+   RELATED / QUICK INQUIRY
+   ============================================================ */
+.related{margin-top:clamp(64px,8vw,110px);border-top:1px solid var(--line);padding-top:clamp(40px,5vw,64px);}
+.related__head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,3vw,40px);}
+
+.quick-inquiry{margin-top:32px;padding:clamp(20px,3vw,28px);background:#F4F1EC;border:1px solid var(--line);}
+.quick-inquiry__head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:20px;}
+.quick-inquiry__title{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);margin:0;font-weight:500;}
+.quick-inquiry__sub{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);}
+.quick-inquiry .field{margin-bottom:14px;gap:6px;}
+.quick-inquiry .field label{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);}
+.quick-inquiry .field label .req{color:var(--accent);}
+.quick-inquiry input,.quick-inquiry select,.quick-inquiry textarea{width:100%;background:transparent;
+  border:none;border-bottom:1px solid var(--line);padding:9px 0;color:var(--ink);
+  font-family:inherit;font-size:14px;outline:none;border-radius:0;appearance:none;-webkit-appearance:none;}
+.quick-inquiry select{background-image:linear-gradient(45deg,transparent 50%,var(--grey) 50%),
+    linear-gradient(135deg,var(--grey) 50%,transparent 50%);
+  background-position:calc(100% - 12px) center,calc(100% - 7px) center;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;cursor:pointer;}
+.quick-inquiry input::placeholder,.quick-inquiry textarea::placeholder{color:var(--grey-lt);}
+.quick-inquiry input:focus,.quick-inquiry select:focus,.quick-inquiry textarea:focus{border-bottom-color:var(--accent);}
+.quick-inquiry textarea{resize:vertical;min-height:64px;}
+.quick-inquiry .btn{width:100%;margin-top:18px;}
+.quick-inquiry__ok{display:none;margin-top:14px;padding:12px 14px;
+  border-left:2px solid var(--accent);background:rgba(160,138,107,.1);
+  font-size:12px;color:var(--ink-soft);}
+.quick-inquiry__ok.show{display:block;}
+.quick-inquiry__note{margin-top:12px;font-size:10px;letter-spacing:.1em;color:var(--grey);text-align:center;}
+
+/* ============================================================
+   WHATSAPP FLOAT
+   ============================================================ */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:150;
+  display:inline-flex;align-items:center;gap:10px;padding:13px 20px 13px 16px;
+  background:#1B1B19;color:#F2EFE9;border-radius:999px;
+  box-shadow:0 10px 32px rgba(0,0,0,.22);
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  transition:transform .25s cubic-bezier(.2,.7,.3,1), box-shadow .25s, background .25s;
+  white-space:nowrap;}
+.wa-float:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(0,0,0,.28);background:#000;}
+.wa-float svg{flex:none;width:20px;height:20px;fill:currentColor;}
+@media(max-width:860px){
+  .wa-float{right:16px;bottom:calc(84px + env(safe-area-inset-bottom, 0px));
+    padding:13px 18px 13px 14px;font-size:10px;}
+}
+@media(max-width:420px){
+  .wa-float span{display:none;}
+  .wa-float{padding:14px;border-radius:50%;}
+}
+
+/* ============================================================
+   COOKIE BAR
+   ============================================================ */
+.cookie-bar{position:fixed;left:0;right:0;bottom:0;z-index:999;
+  background:rgba(27,27,25,.96);color:#EDEAE4;padding:14px 24px;
+  display:none;align-items:center;justify-content:space-between;gap:16px;
+  font-size:12px;letter-spacing:.06em;flex-wrap:wrap;}
+.cookie-bar.is-visible{display:flex;}
+.cookie-bar__actions{display:flex;gap:10px;}
+.cookie-bar button{padding:8px 16px;font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;border:1px solid #555;background:transparent;color:#EDEAE4;transition:.2s;}
+.cookie-bar button:hover{background:#EDEAE4;color:#1B1B19;}
+.cookie-bar button.accept{background:#EDEAE4;color:#1B1B19;border-color:#EDEAE4;}
+.cookie-bar button.accept:hover{background:#fff;border-color:#fff;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav__inner">
+    <a href="#/" class="brand" data-nav="home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1">
+        <rect x="2.5" y="3.5" width="19" height="17"/>
+        <line x1="12" y1="3.5" x2="12" y2="20.5"/>
+        <line x1="2.5" y1="9" x2="12" y2="9"/>
+        <line x1="12" y1="15" x2="21.5" y2="15"/>
+      </svg>
+      Bespoke
+    </a>
+    <nav class="nav__links">
+      <a href="#/products" data-nav="products">Products</a>
+      <a data-section="projects">Projects</a>
+      <a data-section="materials">Materials</a>
+      <a data-section="factory">Factory</a>
+      <a data-section="faq">FAQ</a>
+    </nav>
+    <a data-section="contact" class="btn nav__cta">Get Free Quote</a>
+  </div>
+</header>
+
+<!-- MAIN APP -->
+<main id="app"></main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand">Bespoke</div>
+        <div class="footer__tag">Bespoke Cabinetry · Made for Global Homes</div>
+      </div>
+      <nav class="footer__links">
+        <a href="#/products" data-nav="products">Products</a>
+        <a data-section="projects">Projects</a>
+        <a data-section="materials">Materials</a>
+        <a data-section="factory">Factory</a>
+        <a data-section="contact">Contact</a>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 Bespoke Cabinetry · Foshan, China</span>
+      <span>Whole Home Custom | Factory Direct | CIF &amp; DDP Available</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky CTA -->
+<div class="sticky-cta" id="stickyCta" aria-hidden="true">
+  <div class="sticky-cta__info">
+    <span class="sticky-cta__name" id="stickyName">Custom Cabinetry</span>
+    <span class="sticky-cta__meta">CIF &amp; DDP · Reply in 48h</span>
+  </div>
+  <a href="#/product/" class="btn btn--solid sticky-cta__btn" id="stickyBtn">Get Free Quote</a>
+</div>
+
+<!-- WhatsApp -->
+<a class="wa-float" id="waFloat"
+   href="https://wa.me/8613800000000" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1a7.93 7.93 0 0 0 3.85 1h.01a7.94 7.94 0 0 0 5.54-13.58ZM12.06 18.5h-.01a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.5.65.67-2.43-.16-.25a6.6 6.6 0 0 1 10.25-8.17 6.56 6.56 0 0 1 1.94 4.66 6.6 6.6 0 0 1-6.59 6.6Zm3.62-4.94c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.44.1-.13.2-.5.64-.62.77-.11.13-.23.15-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.12.13-.2.2-.33.06-.13.03-.25-.02-.35-.05-.1-.44-1.06-.6-1.45-.16-.38-.32-.33-.44-.34h-.37c-.13 0-.35.05-.53.25-.18.2-.7.68-.7 1.66 0 .98.71 1.92.81 2.05.1.13 1.4 2.14 3.4 3 .48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.17-.46.17-.86.12-.94-.05-.08-.18-.13-.38-.23Z"/>
+  </svg>
+  <span>WhatsApp</span>
+</a>
+
+<!-- Cookie Bar -->
+<div class="cookie-bar" id="cookieBar">
+  <span>We use cookies to analyse traffic and improve your experience.</span>
+  <div class="cookie-bar__actions">
+    <button id="cookieDecline">Decline</button>
+    <button id="cookieAccept" class="accept">Accept</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   CONFIG
+   ============================================================ */
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+const BASE_URL = 'https://yourdomain.com';
+const WA_NUMBER = '8613800000000';
+
+/* ============================================================
+   PRODUCTS
+   ============================================================ */
+const PRODUCTS = [
+  {
+    slug:'wardrobe', name:'Wardrobe',
+    related:['bookcase','tv-cabinet','entryway'],
+    gallery:['images/wardrobe-1.jpg','images/wardrobe-2.jpg','images/wardrobe-3.jpg'],
+    desc:'Floor-to-ceiling custom wardrobe with invisible handles, matte panels and integrated LED lighting. Fully customised to your layout.',
+    specs:['Matte / stone / wood grain finish','Soft-close hinges','Integrated LED','Custom internal layout'],
+    detail:{'Board & Finish':'E0 / E1 grade plywood or particle board, matte lacquer or melamine finish','Edge Banding':'Seamless laser edge banding, colour-matched','Hardware':'Soft-close hinges and slides from tier-one suppliers','Lead Time':'30–45 days after shop drawing confirmation','MOQ':'One full house project or one 20GP container','Packing':'Foam wrap + corner guards + fumigated wooden crates'}
+  },
+  {
+    slug:'kitchen', name:'Kitchen Cabinet',
+    related:['entryway','wine-cabinet','tv-cabinet'],
+    gallery:['images/kitchen-1.jpg','images/kitchen-2.jpg','images/kitchen-3.jpg'],
+    desc:'Minimalist open kitchen with solid surface countertop, slim black hardware and integrated lighting.',
+    specs:['Solid surface countertop','Slim black hardware','Integrated lighting','Custom size'],
+    detail:{'Countertop':'Solid surface / quartz, 20mm','Carcass':'18mm moisture-resistant board','Hardware':'Slim black aluminium handles, soft-close','Lead Time':'35–50 days','MOQ':'One 20GP container','Packing':'Foam wrap + corner guards + fumigated crates'}
+  },
+  {
+    slug:'wine-cabinet', name:'Wine Cabinet',
+    related:['kitchen','tv-cabinet','bookcase'],
+    gallery:['images/wine-1.jpg','images/wine-2.jpg'],
+    desc:'Glass-door luxury wine cabinet with ambient strip light and simple metal frame.',
+    specs:['Glass doors','Ambient strip light','Metal frame','Custom capacity'],
+    detail:{'Door':'Tempered glass with aluminium frame','Lighting':'3000K ambient LED strip','Capacity':'Custom bottle count on request','Lead Time':'30–45 days','MOQ':'One 20GP container','Packing':'Foam + corner guards + crates'}
+  },
+  {
+    slug:'entryway', name:'Entryway Cabinet',
+    related:['wardrobe','tv-cabinet','kitchen'],
+    gallery:['images/entryway-1.jpg','images/entryway-2.jpg'],
+    desc:'Minimalist custom entry storage cabinet with clean lines and premium matte finish.',
+    specs:['Matte finish','Clean lines','Custom storage','Soft-close'],
+    detail:{'Finish':'Matte lacquer, low sheen','Structure':'Floor-standing or wall-mounted','Hardware':'Soft-close push-to-open','Lead Time':'30–45 days','MOQ':'One 20GP container','Packing':'Foam + corner guards + crates'}
+  },
+  {
+    slug:'kids-room', name:'Kids Room',
+    related:['wardrobe','bookcase','bathroom-vanity'],
+    gallery:['images/kids-1.jpg','images/kids-2.jpg'],
+    desc:'Gentle minimalist custom kids furniture with rounded safety edges and functional storage.',
+    specs:['Rounded safety edge','Muted palette','Functional storage','High-end board'],
+    detail:{'Safety':'Rounded edge banding, no sharp corners','Finish':'Water-based low-VOC paint','Structure':'Modular, grow-with-child design','Lead Time':'30–45 days','MOQ':'One 20GP container','Packing':'Foam + corner guards + crates'}
+  },
+  {
+    slug:'bookcase', name:'Bookcase',
+    related:['wardrobe','tv-cabinet','kids-room'],
+    gallery:['images/bookcase-1.jpg','images/bookcase-2.jpg'],
+    desc:'Floor-to-ceiling minimalist bookcase with open shelving and integrated LED.',
+    specs:['Open shelving','Integrated LED','Matte charcoal frame','Custom height'],
+    detail:{'Shelving':'Open + closed mix, custom split','Lighting':'Per-shelf LED strip','Finish':'Matte charcoal or warm taupe','Lead Time':'30–45 days','MOQ':'One 20GP container','Packing':'Foam + corner guards + crates'}
+  },
+  {
+    slug:'tv-cabinet', name:'TV Cabinet',
+    related:['bookcase','wine-cabinet','kitchen'],
+    gallery:['images/tv-1.jpg','images/tv-2.jpg'],
+    desc:'Low-profile floating TV console with seamless matte finish and hidden cable management.',
+    specs:['Floating design','Hidden cable management','Seamless matte','Custom width'],
+    detail:{'Mounting':'Wall-hung with concealed brackets','Cable':'Hidden routing channel','Finish':'Seamless matte lacquer','Lead Time':'30–45 days','MOQ':'One 20GP container','Packing':'Foam + corner guards + crates'}
+  },
+  {
+    slug:'bathroom-vanity', name:'Bathroom Vanity',
+    related:['kids-room','entryway','wardrobe'],
+    gallery:['images/vanity-1.jpg','images/vanity-2.jpg'],
+    desc:'Wall-mounted minimalist bathroom vanity with stone countertop and slim brass hardware.',
+    specs:['Stone countertop','Wall-mounted','Slim brass hardware','Water-resistant'],
+    detail:{'Countertop':'Sintered stone / quartz','Carcass':'Water-resistant board, sealed edges','Hardware':'Brass-plated handles, soft-close','Lead Time':'35–50 days','MOQ':'One 20GP container','Packing':'Foam + corner guards + crates'}
+  }
+];
+
+/* ============================================================
+   ANALYTICS helper
+   ============================================================ */
+window.track = function(name, params){ if(window.gtag) gtag('event', name, params||{}); };
+
+/* ============================================================
+   COMPONENTS
+   ============================================================ */
+function cardHTML(p){
+  const cover = (p.gallery && p.gallery.length) ? p.gallery[0] : '';
+  return '<a class="card" href="#/product/' + p.slug + '" data-product="' + p.slug + '">' +
+    '<div class="card__media"><img src="' + cover + '" alt="' + p.name + '" loading="lazy" onerror="this.style.display=\'none\'"></div>' +
+    '<div class="card__foot"><span class="card__name">' + p.name + '</span><span class="card__arrow">→</span></div>' +
+  '</a>';
+}
+
+/* ============================================================
+   RENDER: HOME
+   ============================================================ */
+function renderHome(){
+  const app = document.getElementById('app');
+  app.innerHTML =
+    '<section class="hero" id="home">' +
+      '<div class="hero__inner">' +
+        '<p class="eyebrow">Foshan · China</p>' +
+        '<h1>Bespoke Cabinetry</h1>' +
+        '<p class="hero__sub">Factory Direct &nbsp;·&nbsp; CIF &amp; DDP Available</p>' +
+        '<div class="hero__cta">' +
+          '<a data-section="contact" class="btn btn--solid">Get Free Quote</a>' +
+          '<a href="#/products" class="btn">View Catalogue</a>' +
+        '</div>' +
+      '</div>' +
+    '</section>' +
+
+    '<div class="strip"><div class="strip__inner">' +
+      '<div class="strip__item"><span class="dot"></span>Factory Direct Pricing</div>' +
+      '<div class="strip__item"><span class="dot"></span>Custom Size &amp; Style</div>' +
+      '<div class="strip__item"><span class="dot"></span>Export-Grade Packing</div>' +
+      '<div class="strip__item"><span class="dot"></span>CIF / DDP Global Delivery</div>' +
+      '<div class="strip__item"><span class="dot"></span>Free Design &amp; Quotation</div>' +
+    '</div></div>' +
+
+    '<section><div class="wrap">' +
+      '<div class="sec-head">' +
+        '<div><p class="eyebrow">About Us</p><h2>Direct from the factory.<br>No middleman.</h2></div>' +
+        '<p class="lead">We are a Foshan-based custom cabinetry manufacturer serving overseas builders, designers and distributors. From board selection and hardware sourcing to export-grade packing and container loading, every step stays in-house. No trading company in between — you talk directly to the factory.</p>' +
+      '</div>' +
+    '</div></section>' +
+
+    '<section style="padding-top:0;"><div class="wrap">' +
+      '<div class="sec-head">' +
+        '<div><p class="eyebrow">Products</p><h2>Whole Home Custom</h2></div>' +
+        '<p class="lead" style="max-width:34ch;">Every system is made to your drawing — size, colour, hardware and internal layout fully customised.</p>' +
+      '</div>' +
+      '<div class="grid grid--4">' + PRODUCTS.map(cardHTML).join('') + '</div>' +
+    '</div></section>' +
+
+    '<section class="projects" id="projects"><div class="wrap">' +
+      '<div class="sec-head">' +
+        '<div><p class="eyebrow">Projects</p><h2>Case Gallery</h2></div>' +
+        '<p class="lead" style="max-width:34ch;">Completed whole-house projects across North America, Europe and the Middle East.</p>' +
+      '</div>' +
+      '<div class="pj-cover">' +
+        '<div class="ph ph--16x9 g3" data-label="G1 · Project Gallery / VR Cover · 16:9"></div>' +
+        '<div class="pj-cover__cap"><p class="eyebrow">Residence · California</p><h3>Whole House Custom — Neutral Warm Taupe</h3></div>' +
+      '</div>' +
+      '<div class="grid grid--3 pj-vert">' +
+        '<div><div class="ph ph--9x16 g1" data-label="D1 · Board &amp; Edge · 9:16"></div></div>' +
+        '<div><div class="ph ph--9x16 g2" data-label="D2 · Hardware · 9:16"></div></div>' +
+        '<div><div class="ph ph--9x16 g4" data-label="D3 · Packing · 9:16"></div></div>' +
+      '</div>' +
+    '</div></section>' +
+
+    '<section id="materials"><div class="wrap">' +
+      '<div class="sec-head">' +
+        '<div><p class="eyebrow">Materials &amp; Hardware</p><h2>Board &amp; Fitting Selection</h2></div>' +
+        '<p class="lead" style="max-width:36ch;">Off-white, light grey, charcoal, warm taupe — matte, stone and wood grain finishes. All hardware from tier-one suppliers.</p>' +
+      '</div>' +
+      '<div class="split">' +
+        '<div><div class="ph ph--16x9 g2" data-label="M1 · Board Swatch (wide) · 16:9"></div></div>' +
+        '<div class="swatch-stack">' +
+          '<div><div class="ph ph--1x1 g4" data-label="M2 · Swatch Grid · 1:1"></div></div>' +
+          '<div><div class="ph ph--1x1 g5" data-label="M3 · Hardware · 1:1"></div></div>' +
+        '</div>' +
+      '</div>' +
+    '</div></section>' +
+
+    '<section id="factory" style="background:var(--bg-alt);"><div class="wrap">' +
+      '<div class="sec-head">' +
+        '<div><p class="eyebrow">Factory Strength</p><h2>Manufacturing &amp; Export</h2></div>' +
+        '<p class="lead" style="max-width:36ch;">CNC precision cutting, in-house quality control, fumigated crates and container loading photos before departure.</p>' +
+      '</div>' +
+      '<div class="grid grid--2">' +
+        '<div><div class="ph ph--16x9 g3" data-label="F1 · Production Workshop · 16:9"></div></div>' +
+        '<div><div class="ph ph--16x9 g2" data-label="F2 · Export Packing · 16:9"></div></div>' +
+      '</div>' +
+      '<div class="stats">' +
+        '<div class="stats__cell"><div class="stats__num">15+</div><div class="stats__lbl">Years Manufacturing</div></div>' +
+        '<div class="stats__cell"><div class="stats__num">60+</div><div class="stats__lbl">Countries Shipped</div></div>' +
+        '<div class="stats__cell"><div class="stats__num">5000+</div><div class="stats__lbl">Projects Delivered</div></div>' +
+      '</div>' +
+    '</div></section>' +
+
+    '<section id="faq"><div class="wrap">' +
+      '<div class="sec-head"><div><p class="eyebrow">FAQ</p><h2>Before You Order</h2></div></div>' +
+      '<div class="faq">' +
+        '<details open><summary>What is your MOQ?</summary><p>One full house project or one 20GP container. Mixed models accepted.</p></details>' +
+        '<details><summary>Can you produce from my floor plan?</summary><p>Yes. Send PDF/CAD layout, we return shop drawings and quotation within 48 hours.</p></details>' +
+        '<details><summary>How do you protect panels during shipping?</summary><p>Foam wrap + hard corner guards + fumigated wooden crates. Container loading photos provided before departure.</p></details>' +
+        '<details><summary>What shipping terms do you support?</summary><p>CIF and DDP. We quote to your nearest port, and handle customs clearance and door delivery under DDP.</p></details>' +
+        '<details><summary>How long is production lead time?</summary><p>Standard 30–45 days after shop drawing confirmation, depending on order volume and hardware selection.</p></details>' +
+      '</div>' +
+    '</div></section>' +
+
+    '<section class="contact" id="contact"><div class="wrap">' +
+      '<p class="eyebrow">Inquiry</p>' +
+      '<h2>Send Your Layout.<br>Get a Quote in 48 Hours.</h2>' +
+      '<p class="lead" style="margin-top:22px;">Attach a floor plan, a CAD file or even a hand sketch — our engineering team will come back with shop drawings and a CIF / DDP quotation.</p>' +
+      '<form class="form" id="inquiryForm" action="' + FORMSPREE_ENDPOINT + '" method="POST" enctype="multipart/form-data">' +
+        '<div class="field"><label for="f-name">Full Name <span class="req">*</span></label><input id="f-name" name="fullName" type="text" placeholder="John Smith" required></div>' +
+        '<div class="field"><label for="f-company">Company</label><input id="f-company" name="company" type="text" placeholder="Your company"></div>' +
+        '<div class="field"><label for="f-port">Country &amp; Port <span class="req">*</span></label><input id="f-port" name="port" type="text" placeholder="US / Los Angeles" required></div>' +
+        '<div class="field"><label for="f-type">Project Type <span class="req">*</span></label><select id="f-type" name="projectType" required><option value="">Select</option><option>Wardrobe</option><option>Kitchen</option><option>Whole House</option></select></div>' +
+        '<div class="field"><label for="f-size">Rough Size</label><input id="f-size" name="size" type="text" placeholder="3 bedrooms, 120㎡"></div>' +
+        '<div class="field"><label for="f-board">Board Preference</label><input id="f-board" name="board" type="text" placeholder="Leave blank — we recommend"></div>' +
+        '<div class="field"><label for="f-term">Shipping Term <span class="req">*</span></label><select id="f-term" name="shippingTerm" required><option value="">Select</option><option>CIF</option><option>DDP</option></select></div>' +
+        '<div class="field"><label for="f-budget">Budget Range</label><select id="f-budget" name="budget"><option value="">Select</option><option>&lt;$10k</option><option>$10–30k</option><option>$30–80k</option><option>$80k+</option></select></div>' +
+        '<div class="field"><label for="f-timeline">Timeline</label><select id="f-timeline" name="timeline"><option value="">Select</option><option>Ready to order</option><option>1–3 months</option><option>Exploring</option></select></div>' +
+        '<div class="field"><label for="f-stage">Project Stage</label><select id="f-stage" name="stage"><option value="">Select</option><option>Drawing ready</option><option>Concept only</option></select></div>' +
+        '<div class="field field--full"><label for="f-file">Attach Floor Plan</label><input id="f-file" name="floorPlan" type="file" accept=".pdf,.dwg,.jpg,.jpeg,.png"><span class="hint">PDF / CAD / Hand sketch all accepted · Max 20MB</span></div>' +
+        '<div class="field field--full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Tell us about your project..."></textarea></div>' +
+        '<div class="form__actions"><button type="submit" class="btn">Get Free Quote</button><span class="form__note">We reply within 48 hours, Mon–Sat.</span></div>' +
+        '<div class="form__ok" id="formOk">Received. Shop drawings + CIF/DDP quotation within 48 hours.</div>' +
+      '</form>' +
+    '</div></section>';
+
+  initHomeForm();
+  initCardTracking();
+  document.title = 'Bespoke Cabinetry · Whole Home Custom | Factory Direct';
+}
+
+/* ============================================================
+   RENDER: PRODUCTS LIST
+   ============================================================ */
+function renderProducts(){
+  const app = document.getElementById('app');
+  app.innerHTML =
+    '<section style="padding-top:clamp(48px,6vw,80px);"><div class="wrap">' +
+      '<p class="eyebrow">Products</p>' +
+      '<h2>Whole Home Custom</h2>' +
+      '<p class="lead" style="margin-top:16px;max-width:50ch;">Every system is made to your drawing — size, colour, hardware and internal layout fully customised.</p>' +
+      '<div class="grid grid--4" id="productGrid" style="margin-top:clamp(32px,4vw,56px);">' +
+        PRODUCTS.map(cardHTML).join('') +
+      '</div>' +
+    '</div></section>';
+
+  document.title = 'Products · Bespoke Cabinetry';
+  track('view_item_list', {
+    item_list_name:'All Products', item_list_id:'products_grid',
+    items: PRODUCTS.map(function(p,i){ return {item_id:p.slug, item_name:p.name, item_category:'Cabinetry', index:i}; })
+  });
+  initCardTracking();
+}
+
+/* ============================================================
+   RENDER: PRODUCT DETAIL
+   ============================================================ */
+function renderProduct(slug){
+  const p = PRODUCTS.find(function(x){ return x.slug === slug; });
+  const app = document.getElementById('app');
+
+  if (!p){
+    app.innerHTML = '<section><div class="wrap"><p class="lead">Product not found. <a href="#/products" style="border-bottom:1px solid currentColor;">Back to products</a></p></div></section>';
+    return;
+  }
+
+  document.title = p.name + ' · Bespoke Cabinetry';
+
+  /* OG 动态 */
+  var ogImg = (p.gallery && p.gallery.length) ? BASE_URL + '/' + p.gallery[0] : BASE_URL + '/images/og-default.jpg';
+  setMeta('og:title', p.name + ' · Bespoke Cabinetry');
+  setMeta('og:description', p.desc);
+  setMeta('og:url', BASE_URL + '/#/product/' + p.slug);
+  setMeta('og:image', ogImg);
+
+  /* WhatsApp 带入产品 */
+  var waFloat = document.getElementById('waFloat');
+  if (waFloat){
+    var msg = 'Hi, I am interested in the ' + p.name + '. Could you send a CIF/DDP quotation?';
+    waFloat.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+  }
+
+  /* Sticky CTA */
+  var stickyName = document.getElementById('stickyName');
+  if (stickyName) stickyName.textContent = p.name;
+
+  var imgs = (p.gallery && p.gallery.length) ? p.gallery : [''];
+  var rows = Object.entries(p.detail || {}).map(function(e){
+    return '<tr><th>' + e[0] + '</th><td>' + e[1] + '</td></tr>';
+  }).join('');
+
+  var slides = imgs.map(function(src){
+    return '<div class="carousel__slide"><img src="' + src + '" alt="' + p.name + '" loading="lazy" onerror="this.style.display=\'none\'"></div>';
+  }).join('');
+
+  var thumbs = imgs.length > 1
+    ? '<div class="carousel__thumbs">' + imgs.map(function(src,i){
+        return '<button type="button" class="carousel__thumb' + (i===0?' is-active':'') + '" aria-label="View image ' + (i+1) + '"><img src="' + src + '" alt="" loading="lazy" onerror="this.style.display=\'none\'"></button>';
+      }).join('') + '</div>'
+    : '';
+
+  var navBtns = imgs.length > 1
+    ? '<button type="button" class="carousel__nav carousel__nav--prev" aria-label="Previous image">‹</button>' +
+      '<button type="button" class="carousel__nav carousel__nav--next" aria-label="Next image">›</button>'
+    : '';
+
+  /* Related */
+  var relatedSlugs = Array.isArray(p.related) ? p.related : [];
+  var related = relatedSlugs
+    .map(function(s){ return PRODUCTS.find(function(x){ return x.slug === s; }); })
+    .filter(Boolean)
+    .slice(0, 3);
+  if (related.length < 3){
+    PRODUCTS.forEach(function(x){
+      if (related.length >= 3) return;
+      if (x.slug === p.slug) return;
+      if (related.some(function(r){ return r.slug === x.slug; })) return;
+      related.push(x);
+    });
+  }
+
+  var relatedTitle = relatedSlugs.length ? 'Complete the Space' : 'Related Products';
+  var relatedEyebrow = relatedSlugs.length ? 'Same Series' : 'You May Also Need';
+
+  var relatedHTML = related.length
+    ? '<div class="related">' +
+        '<div class="related__head">' +
+          '<div><p class="eyebrow">' + relatedEyebrow + '</p><h3>' + relatedTitle + '</h3></div>' +
+          '<a href="#/products" class="btn" style="padding:11px 24px;">View All</a>' +
+        '</div>' +
+        '<div class="grid grid--3">' + related.map(cardHTML).join('') + '</div>' +
+      '</div>'
+    : '';
+
+  app.innerHTML =
+    '<section style="padding-top:clamp(40px,5vw,64px);"><div class="wrap">' +
+      '<p class="eyebrow"><a href="#/products" style="border-bottom:1px solid transparent;">Products</a>&nbsp;/&nbsp;' + p.name + '</p>' +
+      '<div class="split" style="margin-top:clamp(20px,3vw,36px);">' +
+        '<div>' +
+          '<div class="carousel" tabindex="0" role="region" aria-label="' + p.name + ' image gallery">' +
+            navBtns + '<div class="carousel__track">' + slides + '</div>' +
+          '</div>' +
+          thumbs +
+        '</div>' +
+        '<div>' +
+          '<h2>' + p.name + '</h2>' +
+          '<p class="lead" style="margin-top:20px;">' + p.desc + '</p>' +
+          (p.specs && p.specs.length
+            ? '<ul class="spec-list">' + p.specs.map(function(s){ return '<li>'+s+'</li>'; }).join('') + '</ul>'
+            : '') +
+          (rows ? '<table class="spec-table"><tbody>' + rows + '</tbody></table>' : '') +
+          '<form class="quick-inquiry" id="quickForm" action="' + FORMSPREE_ENDPOINT + '" method="POST" style="scroll-margin-top:90px;">' +
+            '<div class="quick-inquiry__head">' +
+              '<p class="quick-inquiry__title">Quick Inquiry</p>' +
+              '<span class="quick-inquiry__sub">Reply in 48h</span>' +
+            '</div>' +
+            '<input type="hidden" name="product" value="' + p.name + '">' +
+            '<div class="field"><label for="q-name">Full Name <span class="req">*</span></label><input id="q-name" name="name" type="text" placeholder="John Smith" required></div>' +
+            '<div class="field"><label for="q-port">Country &amp; Port <span class="req">*</span></label><input id="q-port" name="port" type="text" placeholder="US / Los Angeles" required></div>' +
+            '<div class="field"><label for="q-term">Shipping Term <span class="req">*</span></label><select id="q-term" name="shippingTerm" required><option value="">Select</option><option>CIF</option><option>DDP</option></select></div>' +
+            '<div class="field"><label for="q-msg">Message</label><textarea id="q-msg" name="message" placeholder="Rough size, layout, target date…"></textarea></div>' +
+            '<button type="submit" class="btn btn--solid">Send Inquiry</button>' +
+            '<div class="quick-inquiry__ok" id="quickOk">Received. We will reply within 48 hours.</div>' +
+            '<p class="quick-inquiry__note">PDF / CAD / Hand sketch can be sent later by email.</p>' +
+          '</form>' +
+          '<div style="margin-top:24px;"><a href="#/products" class="btn">Back to Products</a></div>' +
+        '</div>' +
+      '</div>' +
+      relatedHTML +
+    '</div></section>';
+
+  /* Init */
+  var carousel = app.querySelector('.carousel');
+  if (carousel) initCarousel(carousel);
+  initQuickInquiry();
+  initCardTracking();
+  initStickyCta(true);
+
+  /* Funnel: view_item */
+  track('view_item', {
+    currency:'USD',
+    items:[{ item_id:p.slug, item_name:p.name, item_category:'Cabinetry' }]
+  });
+}
+
+/* ============================================================
+   META helper
+   ============================================================ */
+function setMeta(prop, value){
+  var el = document.querySelector('meta[property="' + prop + '"]');
+  if (el) el.setAttribute('content', value);
+}
+
+/* ============================================================
+   INIT: card tracking
+   ============================================================ */
+function initCardTracking(){
+  var app = document.getElementById('app');
+  if (app._cardBound) return;
+  app._cardBound = true;
+  app.addEventListener('click', function(e){
+    var card = e.target.closest('.card[data-product]');
+    if (!card) return;
+    var slug = card.getAttribute('data-product');
+    var p = PRODUCTS.find(function(x){ return x.slug === slug; });
+    track('select_item', {
+      item_list_name: location.hash === '#/products' ? 'All Products' : 'Product Grid',
+      items:[{ item_id:slug, item_name: p ? p.name : slug, item_category:'Cabinetry' }]
+    });
+  });
+}
+
+/* ============================================================
+   INIT: home form
+   ============================================================ */
+function initHomeForm(){
+  var form = document.getElementById('inquiryForm');
+  if (!form) return;
+  var ok = document.getElementById('formOk');
+  var btn = form.querySelector('button[type="submit"]');
+  var began = false;
+
+  form.addEventListener('focusin', function(){
+    if (began) return;
+    began = true;
+    track('begin_inquiry', { form_location:'homepage' });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var required = form.querySelectorAll('[required]');
+    var valid = true;
+    required.forEach(function(el){
+      if (!el.value.trim()){ el.style.borderBottomColor = '#C0705A'; valid = false; }
+      else { el.style.borderBottomColor = ''; }
+    });
+    if (!valid) return;
+
+    btn.disabled = true;
+    var original = btn.textContent;
+    btn.textContent = 'Sending…';
+
+    fetch(form.action, { method:'POST', body:new FormData(form), headers:{ 'Accept':'application/json' } })
+      .then(function(res){
+        if (res.ok){
+          ok.classList.add('show');
+          form.reset();
+          track('generate_lead', { form_location:'homepage',
+            project_type: form.projectType ? form.projectType.value : '',
+            shipping_term: form.shippingTerm ? form.shippingTerm.value : '' });
+          setTimeout(function(){ ok.classList.remove('show'); }, 8000);
+        } else { alert('Something went wrong. Please try again.'); }
+      })
+      .catch(function(){ alert('Network error. Please try again.'); })
+      .finally(function(){ btn.disabled = false; btn.textContent = original; });
+  });
+}
+
+/* ============================================================
+   INIT: quick inquiry (product detail)
+   ============================================================ */
+function initQuickInquiry(){
+  var form = document.getElementById('quickForm');
+  if (!form) return;
+  var ok = document.getElementById('quickOk');
+  var btn = form.querySelector('button[type="submit"]');
+  var began = false;
+
+  form.addEventListener('focusin', function(){
+    if (began) return;
+    began = true;
+    track('begin_inquiry', { form_location:'product_quick_inquiry',
+      product_name: form.product ? form.product.value : '' });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var required = form.querySelectorAll('[required]');
+    var valid = true;
+    required.forEach(function(el){
+      if (!el.value.trim()){ el.style.borderBottomColor = '#C0705A'; valid = false; }
+      else { el.style.borderBottomColor = ''; }
+    });
+    if (!valid) return;
+
+    btn.disabled = true;
+    var original = btn.textContent;
+    btn.textContent = 'Sending…';
+
+    fetch(form.action, { method:'POST', body:new FormData(form), headers:{ 'Accept':'application/json' } })
+      .then(function(res){
+        if (res.ok){
+          form.reset();
+          ok.classList.add('show');
+          track('generate_lead', { form_location:'product_quick_inquiry',
+            product_name: form.product ? form.product.value : '',
+            shipping_term: form.shippingTerm ? form.shippingTerm.value : '' });
+          setTimeout(function(){ ok.classList.remove('show'); }, 8000);
+        } else { alert('Something went wrong. Please try again.'); }
+      })
+      .catch(function(){ alert('Network error. Please try again.'); })
+      .finally(function(){ btn.disabled = false; btn.textContent = original; });
+  });
+}
+
+/* ============================================================
+   INIT: carousel
+   ============================================================ */
+function initCarousel(root){
+  var track_ = root.querySelector('.carousel__track');
+  var slides = Array.prototype.slice.call(track_.querySelectorAll('.carousel__slide'));
+  var thumbs = Array.prototype.slice.call(root.parentElement.querySelectorAll('.carousel__thumb'));
+  var prev = root.querySelector('.carousel__nav--prev');
+  var next = root.querySelector('.carousel__nav--next');
+  if (slides.length <= 1) return;
+
+  var index = 0;
+  function syncUI(){
+    thumbs.forEach(function(t,i){ t.classList.toggle('is-active', i === index); });
+    if (prev) prev.disabled = index === 0;
+    if (next) next.disabled = index === slides.length - 1;
+  }
+  function goTo(i){
+    index = Math.max(0, Math.min(slides.length - 1, i));
+    var left = slides[index].offsetLeft - slides[0].offsetLeft;
+    track_.scrollTo({ left:left, behavior:'smooth' });
+    syncUI();
+  }
+  if (prev) prev.addEventListener('click', function(){ goTo(index - 1); });
+  if (next) next.addEventListener('click', function(){ goTo(index + 1); });
+  thumbs.forEach(function(t,i){ t.addEventListener('click', function(){ goTo(i); }); });
+
+  var raf;
+  track_.addEventListener('scroll', function(){
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function(){
+      var w = slides[0].offsetWidth || track_.clientWidth;
+      var i = Math.round(track_.scrollLeft / w);
+      if (i !== index){ index = i; syncUI(); }
+    });
+  }, { passive:true });
+
+  root.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft'){ e.preventDefault(); goTo(index - 1); }
+    if (e.key === 'ArrowRight'){ e.preventDefault(); goTo(index + 1); }
+  });
+
+  var isDown = false, startX = 0, startScroll = 0, moved = false;
+  track_.addEventListener('pointerdown', function(e){
+    if (e.pointerType !== 'mouse') return;
+    isDown = true; moved = false;
+    startX = e.clientX; startScroll = track_.scrollLeft;
+    track_.classList.add('is-dragging');
+    track_.setPointerCapture(e.pointerId);
+  });
+  track_.addEventListener('pointermove', function(e){
+    if (!isDown) return;
+    var dx = e.clientX - startX;
+    if (Math.abs(dx) > 4) moved = true;
+    track_.scrollLeft = startScroll - dx;
+  });
+  function endDrag(e){
+    if (!isDown) return;
+    isDown = false;
+    track_.classList.remove('is-dragging');
+    if (track_.hasPointerCapture && track_.hasPointerCapture(e.pointerId)) track_.releasePointerCapture(e.pointerId);
+    var w = slides[0].offsetWidth || track_.clientWidth;
+    goTo(Math.round(track_.scrollLeft / w));
+  }
+  track_.addEventListener('pointerup', endDrag);
+  track_.addEventListener('pointercancel', endDrag);
+  track_.addEventListener('click', function(e){
+    if (moved){ e.preventDefault(); e.stopPropagation(); moved = false; }
+  }, true);
+  syncUI();
+}
+
+/* ============================================================
+   INIT: sticky CTA
+   ============================================================ */
+var stickyScrollBound = false;
+function initStickyCta(show){
+  var sticky = document.getElementById('stickyCta');
+  if (!sticky) return;
+  if (!show){
+    sticky.classList.remove('is-visible');
+    sticky.setAttribute('aria-hidden', 'true');
+    return;
+  }
+  if (!stickyScrollBound){
+    stickyScrollBound = true;
+    var ticking = false;
+    window.addEventListener('scroll', function(){
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){
+        var y = window.scrollY || window.pageYOffset;
+        var vis = y > 320;
+        sticky.classList.toggle('is-visible', vis);
+        sticky.setAttribute('aria-hidden', vis ? 'false' : 'true');
+        ticking = false;
+      });
+    }, { passive:true });
+  }
+  var y = window.scrollY || window.pageYOffset;
+  var vis = y > 320;
+  sticky.classList.toggle('is-visible', vis);
+  sticky.setAttribute('aria-hidden', vis ? 'false' : 'true');
+}
+
+/* ============================================================
+   ROUTER
+   ============================================================ */
+function route(){
+  var raw = location.hash.replace(/^#\/?/, '');
+  if (raw.indexOf('product/') === 0){
+    renderProduct(raw.replace('product/',''));
+  } else if (raw === 'products'){
+    renderProducts();
+    initStickyCta(false);
+  } else {
+    renderHome();
+    initStickyCta(false);
+  }
+  window.scrollTo({ top:0, behavior:'instant' });
+}
+
+/* ============================================================
+   NAV: section scroll + card clicks
+   ============================================================ */
+document.addEventListener('click', function(e){
+  var sec = e.target.closest('[data-section]');
+  if (sec){
+    e.preventDefault();
+    var id = sec.getAttribute('data-section');
+    if (location.hash !== '#/' && location.hash !== ''){
+      location.hash = '#/';
+      setTimeout(function(){
+        var el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior:'smooth' });
+      }, 60);
+    } else {
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior:'smooth' });
+    }
+  }
+});
+
+/* ============================================================
+   COOKIE CONSENT
+   ============================================================ */
+(function(){
+  var KEY = 'cookie-consent';
+  var bar = document.getElementById('cookieBar');
+  if (!bar) return;
+  if (!localStorage.getItem(KEY)) bar.classList.add('is-visible');
+  function close(val){
+    localStorage.setItem(KEY, val);
+    bar.classList.remove('is-visible');
+    if (val === 'accepted' && window.gtag) gtag('consent', 'update', { analytics_storage:'granted' });
+  }
+  document.getElementById('cookieAccept').addEventListener('click', function(){ close('accepted'); });
+  document.getElementById('cookieDecline').addEventListener('click', function(){ close('declined'); });
+})();
+
+/* ============================================================
+   WHATSAPP tracking
+   ============================================================ */
+var waFloat = document.getElementById('waFloat');
+if (waFloat){
+  waFloat.addEventListener('click', function(){
+    track('contact_whatsapp', { location:'float_button' });
+  });
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+window.addEventListener('hashchange', route);
+window.addEventListener('DOMContentLoaded', route);
+</script>
+
+</body>
+</html>
